@@ -6,7 +6,6 @@ import codewars from "@/assets/images/codewars.png";
 import linkedin from "@/assets/images/linkedin.png";
 import Image from "next/image";
 import Speech from "./Speech";
-import certif from "@/assets/images/certif.png";
 import me from "@/assets/images/me.png";
 import mepurple from "@/assets/images/mepurple.png";
 import me2 from "@/assets/images/me2.png";
@@ -82,7 +81,7 @@ const Hero = () => {
             animate="animate"
           >
             <motion.h2 className="font-bold text-2xl" variants={awardVariants}>
-              Experienced Frontend Developer
+              Experienced Mobile Developer
             </motion.h2>
             <motion.p
               variants={awardVariants}
@@ -119,7 +118,7 @@ const Hero = () => {
               duration: 4,
               ease: "easeInOut",
             }}
-            href="#services"
+            href="#about"
             className="mb-12 w-max"
           >
             <svg
@@ -202,15 +201,17 @@ const Hero = () => {
             className="hidden w-[60%] lg:flex flex-col items-center gap-2 text-center leading-6 font-light text-[#ddd]"
           >
             <Image
-              src={certif}
-              alt="certificate"
+              src="/mobile-developer-badge.svg"
+              alt="5+ years mobile developer badge"
+              width={70}
+              height={70}
               className="w-[70px] h-[70px]"
             />
-            4 YEARS
+            5+ YEARS
             {/* <br />
             EXPERIENCED */}
             <br />
-            FRONTEND DEVELOPER
+            MOBILE DEVELOPER
           </motion.div>
 
           {/* CONTACT BUTTON */}

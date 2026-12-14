@@ -6,31 +6,25 @@ import { motion } from "framer-motion";
 const projects = [
   {
     id: 1,
-    title: "Personal Portfolio",
-    des: "A personal website built with Next.js to showcase my work and experience as a developer. Designed with a modern and interactive style to leave a professional impression.",
-    img: "/cover2.svg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/fm.svg"],
-    link: "https://itsrani.tech",
+    title: "KBstar - Mobile Banking App",
+    des: "PT Bank KB Indonesia's mobile banking app, with SSL pinning, biometrics, eKYC and Eversafe.",
+    img: "/kbstar-cover.svg",
+    iconLists: ["/flutter.svg", "/dart.svg", "/android.svg", "/ios.svg"],
+    link: "https://play.google.com/store/apps/details?id=com.kbBukopin.Kbstar",
   },
   {
     id: 2,
-    title: "Caredokter - Healthcare App",
-    des: "A mobile app that lets users book healthcare services and doctors at Mandaya Royal Puri Hospital. Bringing healthcare services right to your fingertips.",
-    img: "/cover.svg",
-    iconLists: [
-      "/flutter.svg",
-      "/dart.svg",
-      "/firebase.svg",
-      "/android.svg",
-      "/ios.svg",
-    ],
-    link: "https://caredokter.com/download/",
+    title: "Notra - AI Personal Finance App",
+    des: "An AI-powered finance app with voice input, receipt OCR, budgeting and spending analytics.",
+    img: "/notra-cover.svg",
+    iconLists: ["/flutter.svg", "/dart.svg", "/firebase.svg"],
+    link: "",
   },
   {
     id: 3,
-    title: "Michan - Mabar Online App",
-    des: "A mobile app that connects users to play together with pro players or other registered players. Includes features like chat, voice calls, and audio rooms.",
-    img: "/cover5.svg",
+    title: "Michan - Social Gaming App",
+    des: "A social gaming platform with real-time chat, voice, audio rooms, booking, payments and virtual gifting.",
+    img: "/michan-cover.svg",
     iconLists: [
       "/flutter.svg",
       "/dart.svg",
@@ -40,15 +34,21 @@ const projects = [
       "/android.svg",
       "/ios.svg",
     ],
-    link: "",
+    link: "https://play.google.com/store/apps/details?id=com.krealogi.michan",
   },
   {
     id: 4,
-    title: "TaskFocus - Productivity App",
-    des: "A mobile-first website that helps manage time with the Pomodoro method, enhanced with task assignment features for better focus and productivity.",
-    img: "/cover3.svg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/fm.svg"],
-    link: "https://github.com/vpmaharani09/pomodoro-app",
+    title: "Care Dokter - Healthcare App",
+    des: "Mandaya Hospital Group's app for appointments, medical bookings and real-time queues.",
+    img: "/cover.svg",
+    iconLists: [
+      "/flutter.svg",
+      "/dart.svg",
+      "/firebase.svg",
+      "/android.svg",
+      "/ios.svg",
+    ],
+    link: "https://caredr.org/mobile",
   },
 ];
 
@@ -101,7 +101,7 @@ const RecentProjects = () => {
                     className="absolute left-1/2 p-4 top-1/2  flex justify-start items-start  rounded-2xl  shadow-[0_8px_16px_rgb(0_0_0/0.4)] border border-white/[0.1] group-hover/pin:border-white/[0.2] transition duration-700 overflow-hidden"
                   >
                     <div className="relative z-50">
-                      <div className="relative flex items-center justify-center w-[300px] md:w-[400px] lg:w-[400px] overflow-hidden h-[35vh] lg:h-[35vh] md:h-[30vh] mb-5">
+                      <div className="relative flex items-center justify-center w-[300px] md:w-[400px] lg:w-[400px] overflow-hidden aspect-[1725/1137] mb-5">
                         <div
                           className="relative w-full h-full overflow-hidden rounded-xl"
                           style={{ backgroundColor: "#13162D" }}

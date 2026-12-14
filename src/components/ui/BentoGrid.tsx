@@ -4,12 +4,15 @@ import { cn } from "@/lib/utils";
 import { BackgroundGradientAnimation } from "./BackgroundGradientAnimation";
 import GridGlobe from "./GridGlobe";
 import { useState } from "react";
-import Lottie from "react-lottie";
+import dynamic from "next/dynamic";
 import animationData from "@/data/confetti.json";
 import MagicButton from "../MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
 import { motion } from "framer-motion";
 import { ClientOnly } from "./ClientOnly";
+
+// lottie-web accesses `document` on import, so it must not load during SSR
+const Lottie = dynamic(() => import("./LottiePlayer"), { ssr: false });
 
 export const BentoGrid = ({
   className,
@@ -154,7 +157,7 @@ export const BentoGridItem = ({
               </div>
 
               <MagicButton
-                title={copied ? "Email copief" : "Copy my email"}
+                title={copied ? "Email copied" : "Copy my email"}
                 icon={<IoCopyOutline />}
                 position="left"
                 otherClasses="!bg-[#161a31]"

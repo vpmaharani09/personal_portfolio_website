@@ -2,6 +2,15 @@
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 
+const slideFromTop = {
+  hidden: { y: -50, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeOut", type: "tween" },
+  },
+};
+
 export const SectionHeader = ({
   eyebrow,
   title,
@@ -13,20 +22,6 @@ export const SectionHeader = ({
   description?: string;
   isCenter?: boolean;
 }) => {
-  const slideFromTop = {
-    hidden: {
-      y: -100,
-      opacity: 0,
-    },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 1,
-      },
-    },
-  };
-
   return (
     <motion.div
       initial="hidden"

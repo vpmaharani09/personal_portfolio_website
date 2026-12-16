@@ -36,9 +36,58 @@ const openSans = Open_Sans({
   variable: "--font-open-sans",
 });
 
+const title = "Vidya Prita Maharani – Mobile & Web Dev";
+const socialDescription =
+  "Flutter’s my main thing, but I also love crafting cool websites with React & Next. Come see my projects!";
+const socialImage = {
+  url: "/myphoto.png",
+  width: 1200,
+  height: 630,
+  alt: title,
+};
+
 export const metadata: Metadata = {
-  title: "My Portfolio",
-  description: "Created with the help of Frontend Tribe",
+  metadataBase: new URL("https://itsrani.tech"),
+  title,
+  description:
+    "Hey! I'm Rani — I’ve been building mobile apps for 4 years using Flutter. I also enjoy building web stuff with React and Next.js. Check out some of my work here!",
+  keywords: [
+    "Software Engineer",
+    "Vidya Prita Maharani",
+    "itsrani.tech",
+    "itsrani.codes",
+    "Flutter Dev",
+    "React Dev",
+    "Next.js Dev",
+    "Women in Tech",
+    "Indonesian Developer",
+    "Dev Portfolio",
+    "Jakarta Developer",
+    "Jakarta Tech",
+    "Jakarta Software Engineer",
+  ],
+  authors: [{ name: "Vidya Prita Maharani", url: "https://itsrani.tech" }],
+  creator: "Vidya Prita Maharani",
+  icons: {
+    icon: "/myicon.png",
+    shortcut: "/myicon.png",
+    apple: "/myicon.png",
+  },
+  openGraph: {
+    title,
+    description: socialDescription,
+    url: "https://itsrani.tech",
+    siteName: "itsrani.tech",
+    images: [socialImage],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: socialDescription,
+    images: [socialImage],
+  },
 };
 
 export default function RootLayout({

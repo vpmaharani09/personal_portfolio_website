@@ -42,19 +42,21 @@ const experiences = [
   },
 ];
 
+const transition = { duration: 1, staggerChildren: 0.2 };
+
 const fadeVariant = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.6 } },
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition },
 };
 
 const slideLeft = {
-  hidden: { opacity: 0, x: -60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  initial: { x: -60, opacity: 0 },
+  animate: { x: 0, opacity: 1, transition },
 };
 
 const slideRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  initial: { x: 60, opacity: 0 },
+  animate: { x: 0, opacity: 1, transition },
 };
 
 export default function ExperienceSection() {
@@ -73,8 +75,8 @@ export default function ExperienceSection() {
           <motion.div
             key={idx}
             variants={idx % 2 === 0 ? slideLeft : slideRight}
-            initial="hidden"
-            whileInView="visible"
+            initial="initial"
+            whileInView="animate"
             className={`relative mb-20 flex flex-row items-start ${
               idx % 2 === 0 ? "lg:flex-row-reverse" : ""
             }`}
@@ -82,8 +84,8 @@ export default function ExperienceSection() {
           >
             <motion.div
               variants={fadeVariant}
-              initial="hidden"
-              whileInView="visible"
+              initial="initial"
+              whileInView="animate"
               viewport={{ once: true, amount: 0.5 }}
               className="absolute top-0 left-6 lg:left-1/2 transFform -translate-x-1/2 w-6 h-6 bg-[#1D1D29] rounded-full border-4 border-white z-10"
             />

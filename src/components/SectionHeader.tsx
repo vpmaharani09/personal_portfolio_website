@@ -3,6 +3,15 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 
+const slideFromTop = {
+  hidden: { y: -50, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeOut", type: "tween" },
+  },
+};
+
 export const SectionHeader = ({
   eyebrow,
   title,
@@ -14,24 +23,10 @@ export const SectionHeader = ({
   description?: string;
   isCenter?: boolean;
 }) => {
-  // Observe a static wrapper, not the animated element: its -100px offset can
+  // Observe a static wrapper, not the animated element: its -50px offset can
   // push it above the viewport on anchor jumps, so it would never be revealed.
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
-
-  const slideFromTop = {
-    hidden: {
-      y: -100,
-      opacity: 0,
-    },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 1,
-      },
-    },
-  };
 
   return (
     <div ref={ref}>

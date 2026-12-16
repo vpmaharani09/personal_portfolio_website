@@ -10,7 +10,7 @@ const experiences = [
     date: "Sep 2026 - Present",
     descriptions: [
       "Develop and maintain Flutter mobile banking features for Android and iOS, including UI/UX changes, business logic and API integration.",
-      "Implement SSL pinning, eKYC and secure storage to protect users and application data in KBstar Mobile Banking.",
+      // "Implement SSL pinning, eKYC and secure storage to protect users and application data in KBstar Mobile Banking.",
       "Apply Eversafe for root/jailbreak detection and obfuscation, and implement and evaluate Apple App Attest and Google Play Integrity.",
       "Replaced third-party biometric authentication in KBstar with a native biometric implementation.",
       "Collaborate with QA, Backend Engineers and cross-functional teams to deliver stable and secure banking features.",

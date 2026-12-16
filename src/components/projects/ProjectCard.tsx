@@ -61,7 +61,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             className="absolute left-1/2 top-1/2 flex items-start justify-start overflow-hidden rounded-2xl border border-white/[0.1] p-4 shadow-[0_8px_16px_rgb(0_0_0/0.4)] transition duration-700 group-hover/pin:border-white/[0.2]"
           >
             <div className="relative z-50">
-              <div className="relative mb-5 flex h-[35vh] w-[300px] items-center justify-center overflow-hidden md:h-[30vh] md:w-[400px] lg:h-[35vh] lg:w-[400px]">
+              <div className="relative mb-5 flex aspect-[900/593] w-[300px] items-center justify-center overflow-hidden md:w-[400px]">
                 <div
                   className="relative h-full w-full overflow-hidden rounded-xl"
                   style={{ backgroundColor: "#13162D" }}

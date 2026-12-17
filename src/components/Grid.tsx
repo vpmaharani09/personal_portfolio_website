@@ -15,7 +15,7 @@ const gridItems = [
     id: 2,
     title: "I'm very flexible with time zone communication",
     description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-2",
+    className: "lg:col-span-2 md:col-span-3 md:row-span-2 min-h-72 lg:min-h-80",
     imgClassName: "",
     titleClassName: "justify-start",
     img: "",

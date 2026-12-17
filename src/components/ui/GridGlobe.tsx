@@ -4,9 +4,6 @@ import dynamic from "next/dynamic";
 
 const World = dynamic(() => import("./Globe").then((m) => m.World), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-full bg-gradient-to-br from-gray-900 to-gray-800 animate-pulse rounded-lg" />
-  ),
 });
 
 const globeConfig = {
@@ -126,25 +123,17 @@ const GridGlobe = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Anchored below the card title; the globe is taller than the visible area
+  // and gets cropped at the bottom of the card.
   return (
     <div
-      className="flex items-center justify-center absolute -left-5 top-36 md:top-40 w-full h-full"
+      className="absolute inset-x-0 top-20 lg:top-28 bottom-0 overflow-hidden"
       data-globe-container
     >
-      <div className="max-w-7xl mx-auto w-full relative overflow-hidden h-96 px-4">
-        <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40" />
-        {shouldLoad ? (
-          <div className="absolute w-full h-72 md:h-full z-10">
-            <World data={arcs} globeConfig={globeConfig} />
-          </div>
-        ) : (
-          <div className="absolute w-full h-72 md:h-full z-10 bg-gradient-to-br from-gray-900 to-gray-800 rounded-lg flex items-center justify-center">
-            <div className="text-white text-sm opacity-70">
-              Loading Globe...
-            </div>
-          </div>
-        )}
+      <div className="absolute inset-x-0 top-0 h-72 md:h-96">
+        {shouldLoad && <World data={arcs} globeConfig={globeConfig} />}
       </div>
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[rgb(4,7,29)] pointer-events-none select-none z-10" />
     </div>
   );
 };

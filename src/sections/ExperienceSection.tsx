@@ -5,50 +5,58 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
+    title: "Senior Mobile Developer",
+    company: "IDStar Cipta Teknologi (Assigned to PT Bank KB Indonesia)",
+    date: "Sep 2026 - Present",
+    descriptions: [
+      "Develop and maintain Flutter mobile banking features for Android and iOS, including UI/UX changes, business logic and API integration.",
+      // "Implement SSL pinning, eKYC and secure storage to protect users and application data in KBstar Mobile Banking.",
+      "Apply Eversafe for root/jailbreak detection and obfuscation, and implement and evaluate Apple App Attest and Google Play Integrity.",
+      "Replaced third-party biometric authentication in KBstar with a native biometric implementation.",
+      "Collaborate with QA, Backend Engineers and cross-functional teams to deliver stable and secure banking features.",
+    ],
+  },
+  {
+    title: "Lead Mobile Developer (Previously Senior Mobile Developer)",
+    company: "PT APP Digi Indonesia",
+    date: "Nov 2024 - Sep 2026",
+    descriptions: [
+      "Led development of a social gaming platform for Mobile Legends, PUBG, Free Fire and other titles, building booking, instant orders, audio rooms, chat, voice calls and virtual gifting.",
+      "Built CI/CD pipelines with GitHub Actions and Fastlane, cutting release time to QA via Firebase App Distribution from 90 minutes to 30 minutes.",
+      "Reduced average bug resolution time from 2 days to 5 hours with Crashlytics and Sentry crash tracking and alerting.",
+      "Mentored 4 developers, conducted code reviews and established development standards for code quality and application stability.",
+      "Earned promotion from Senior to Lead Mobile Developer based on technical ownership and leadership.",
+    ],
+  },
+  {
     title: "Mobile Developer",
-    company: "Mandaya Royal Hospital Group",
+    company: "Mandaya Royal Hospital Puri",
     date: "Nov 2021 - Nov 2024",
     descriptions: [
-      "Contributed to the development of a hospital service booking app using Dart and Flutter.",
-      "Built a digital queue system for mobile users to manage their appointments efficiently.",
-      "Developed an Android TV application to display real-time queue information for hospital environment.",
-      "Performed ongoing bug fixes to maintain application stability and performance.",
-    ],
-  },
-  {
-    title: "Freelance Mobile Developer",
-    company: "Krealogi Inovasi Digital",
-    date: "Dec 2022 - Present",
-    descriptions: [
-      "Developed a mobile delivery platform that supports various logistics services, enabling online sellers across Indonesia to send COD and non-COD packages, complete with expedition selection, payment integration, and real-time chat features.",
-      "Created a mobile application for Bapenda Serang to facilitate employee attendance tracking, task management, and leave requests, streamlining internal workflows for government staff.",
-    ],
-  },
-  {
-    title: "Mobile Developer",
-    company: "PT. App Digi Indonesia",
-    date: "Nov 2024 - Present",
-    descriptions: [
-      "Developed a social gaming application where users can book play sessions with pro players. Implemented supporting features such as in-app calling, chat, audio rooms, and more.",
-      "Performed regular bug fixing to ensure stable app performance.",
-      "Reviewed code written by junior developers before merging to the development branch.",
+      "Developed hospital service applications for doctor appointments, CT Scan, MRI and laboratory bookings, drive-thru swab testing and digital queues.",
+      "Led end-to-end development of new features, including a complete redesign of the appointment booking flow and user interface.",
+      "Built a real-time digital queue system with Firebase Firestore and a dedicated Flutter application for hospital TV displays.",
+      "Fixed lag on the hospital queue TV display by adjusting the UI and reducing widgets that used opacity.",
+      "Used Codemagic for mobile CI/CD in a high-traffic healthcare environment.",
     ],
   },
 ];
 
+const transition = { duration: 1, staggerChildren: 0.2 };
+
 const fadeVariant = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.6 } },
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition },
 };
 
 const slideLeft = {
-  hidden: { opacity: 0, x: -60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  initial: { x: -60, opacity: 0 },
+  animate: { x: 0, opacity: 1, transition },
 };
 
 const slideRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  initial: { x: 60, opacity: 0 },
+  animate: { x: 0, opacity: 1, transition },
 };
 
 export default function ExperienceSection() {
@@ -67,17 +75,17 @@ export default function ExperienceSection() {
           <motion.div
             key={idx}
             variants={idx % 2 === 0 ? slideLeft : slideRight}
-            initial="hidden"
-            whileInView="visible"
+            initial="initial"
+            whileInView="animate"
             className={`relative mb-20 flex flex-row items-start ${
               idx % 2 === 0 ? "lg:flex-row-reverse" : ""
             }`}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <motion.div
               variants={fadeVariant}
-              initial="hidden"
-              whileInView="visible"
+              initial="initial"
+              whileInView="animate"
               viewport={{ once: true, amount: 0.5 }}
               className="absolute top-0 left-6 lg:left-1/2 transFform -translate-x-1/2 w-6 h-6 bg-[#1D1D29] rounded-full border-4 border-white z-10"
             />

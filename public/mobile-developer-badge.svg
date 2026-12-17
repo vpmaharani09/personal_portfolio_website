@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Certified, 5+ years, Mobile Developer">
+  <defs>
+    <path id="top" d="M59 200a141 141 0 0 1 282 0"/>
+    <path id="bottom" d="M37 200a163 163 0 0 0 326 0"/>
+  </defs>
+  <circle cx="200" cy="200" r="198" fill="#1b2232"/>
+  <g fill="none" stroke="#f7f1e8">
+    <circle cx="200" cy="200" r="184" stroke-width="5"/>
+    <circle cx="200" cy="200" r="120" stroke-width="5"/>
+  </g>
+  <g fill="#f7f1e8" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text font-size="33"><textPath href="#top" startOffset="50%" textLength="230">CERTIFIED</textPath></text>
+    <text font-size="31"><textPath href="#bottom" startOffset="50%" textLength="345">MOBILE DEVELOPER</textPath></text>
+    <text x="200" y="149" font-size="33" textLength="150">5+ YEARS</text>
+    <circle cx="48" cy="184" r="6"/>
+    <circle cx="352" cy="184" r="6"/>
+  </g>
+  <rect x="165" y="168" width="70" height="120" rx="13" fill="#f7f1e8"/>
+  <rect x="172" y="181" width="56" height="88" rx="3" fill="#1b2232"/>
+  <circle cx="200" cy="278.500" r="5" fill="#1b2232"/>
+</svg>

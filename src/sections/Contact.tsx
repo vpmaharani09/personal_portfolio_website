@@ -5,9 +5,12 @@ import { motion } from "framer-motion";
 
 export const ContactSection = () => {
   const onClick = () => {
-    const phone = "6281234141500"; // Ganti dengan nomor tujuan
-    const text = `Hello, I'm interested in offering a project to you.`;
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    const email = "vpmaharani09@gmail.com";
+    const subject = "New Project Offer";
+    const body = "Hello, I'm interested in offering a project to you.";
+    const url = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
+      email
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     window.open(url, "_blank");
   };

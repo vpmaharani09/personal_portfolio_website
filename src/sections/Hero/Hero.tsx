@@ -6,20 +6,16 @@ import codewars from "@/assets/images/codewars.png";
 import linkedin from "@/assets/images/linkedin.png";
 import Image from "next/image";
 import Speech from "./Speech";
-import certif from "@/assets/images/certif.png";
-import me from "@/assets/images/me.png";
 import mepurple from "@/assets/images/mepurple.png";
-import me2 from "@/assets/images/me2.png";
-import me3 from "@/assets/images/me3.png";
-import meborder from "@/assets/images/meborder.png";
-import melight from "@/assets/images/melight.png";
-import menatural from "@/assets/images/menatural.png";
 
-// import profile from "@/assets/images/profile.png";
 import { motion } from "framer-motion";
-import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
-import Shape from "@/sections/Hero/Shape";
+import dynamic from "next/dynamic";
+
+// Three.js only runs in the browser, so keep it out of the initial bundle
+const HeroCanvas = dynamic(() => import("./HeroCanvas"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const awardVariants = {
   initial: {
@@ -66,7 +62,7 @@ const Hero = () => {
               opacity: 1,
             }}
             transition={{
-              duration: 0.5,
+              duration: 1,
             }}
             className="mt-12 text-5xl lg:text-[88px] xl:text-7xl font-bold"
           >
@@ -82,7 +78,7 @@ const Hero = () => {
             animate="animate"
           >
             <motion.h2 className="font-bold text-2xl" variants={awardVariants}>
-              Experienced Frontend Developer
+              Experienced Mobile Developer
             </motion.h2>
             <motion.p
               variants={awardVariants}
@@ -98,6 +94,8 @@ const Hero = () => {
                 variants={awardVariants}
                 className="h-9 w-9 p-2 bg-white rounded-full"
                 href="https://github.com/vpmaharani09"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image className="object-cover" src={github} alt="" />
               </motion.a>
@@ -105,6 +103,8 @@ const Hero = () => {
                 variants={awardVariants}
                 className="h-9 w-9 p-2 bg-white rounded-full"
                 href="https://www.codewars.com/users/vpmaharani09"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image className="object-cover" src={codewars} alt="" />
               </motion.a>
@@ -119,7 +119,7 @@ const Hero = () => {
               duration: 4,
               ease: "easeInOut",
             }}
-            href="#services"
+            href="#about"
             className="mb-12 w-max"
           >
             <svg
@@ -166,12 +166,16 @@ const Hero = () => {
             <motion.a
               variants={followVariants}
               href="https://www.instagram.com/itsrani.codes"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Image className="w-5 h-5" src={instagram} alt="ig" />
             </motion.a>
             <motion.a
               variants={followVariants}
               href="https://www.linkedin.com/in/vidya-prita-maharani-475324221?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Image
                 className="w-5 h-5"
@@ -183,6 +187,8 @@ const Hero = () => {
             <motion.a
               variants={followVariants}
               href="https://www.youtube.com/@vpmaharani"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Image className="w-5 h-5" src={youtube} alt="youtube" />
             </motion.a>
@@ -202,15 +208,17 @@ const Hero = () => {
             className="hidden w-[60%] lg:flex flex-col items-center gap-2 text-center leading-6 font-light text-[#ddd]"
           >
             <Image
-              src={certif}
-              alt="certificate"
+              src="/mobile-developer-badge.svg"
+              alt="5+ years mobile developer badge"
+              width={70}
+              height={70}
               className="w-[70px] h-[70px]"
             />
-            4 YEARS
+            5+ YEARS
             {/* <br />
             EXPERIENCED */}
             <br />
-            FRONTEND DEVELOPER
+            MOBILE DEVELOPER
           </motion.div>
 
           {/* CONTACT BUTTON */}
@@ -222,6 +230,7 @@ const Hero = () => {
             transition={{
               duration: 2,
             }}
+            style={{ willChange: "transform, opacity" }}
             href="/#contact"
             className="hidden md:flex mb-12"
           >
@@ -270,16 +279,13 @@ const Hero = () => {
 
         <div className="absolute w-full h-[60%] xl:h-full xl:top-0 left-0 z-0 top-auto bottom-0">
           {/* 3d */}
-          <Canvas>
-            <Suspense fallback="loading...">
-              <Shape />
-            </Suspense>
-          </Canvas>
+          <HeroCanvas />
           <div className="absolute bottom-0 right-0 left-0 xl:h-[80%] lg:w-[60%] w-full h-full flex justify-center items-end md:m-auto">
             <Image
               src={mepurple}
               alt="3d"
               className="w-full h-full md:max-w-full object-contain"
+              priority
             />
           </div>
         </div>

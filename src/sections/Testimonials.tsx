@@ -24,7 +24,7 @@ const testimonials = [
   {
     name: "Rizdian Dinata",
     position: "Backend Developer @ KipasKipas",
-    text: "Rani is the kind of developer who doesn’t just code — she solves problems. Whether it's optimizing performance or improving design consistency, she always brings smart solutions to the table.",
+    text: "Working with Rani was a great experience. Despite it being her first professional role, she adapted quickly, learned fast, and was always eager to explore new ideas. She's not only skilled, but also brings positive energy to the team. I highly recommend her to anyone looking for a passionate and fast-growing Mobile Developer.",
     avatar: memojiAvatar3,
   },
   {
@@ -46,7 +46,7 @@ export const TestimonialsSection = () => {
             description="Don't just take my word for it. See what my partners have to say about my work"
           />
           <div className="mt-12 lg:mt-20 flex overflow-x-clip [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-4 -my-4">
-            <div className="flex gap-8 pr-8 flex-none animate-move-left [animation-duration:90s] hover:[animation-play-state:paused]">
+            <div className="flex gap-8 pr-8 flex-none animate-move-left [animation-duration:40s] hover:[animation-play-state:paused]">
               {[...new Array(2)].fill(0).map((_, index) => (
                 <Fragment key={index}>
                   {testimonials.map((testimonial, index) => (
